@@ -7,7 +7,7 @@ import traceback
 
 load_dotenv(override=True)
 
-MODEL = "gpt-4.1-mini"
+MODEL = "gpt-5.4-mini"
 
 instructions = "You are a helpful assistant for an Airline called FlightAI. "
 instructions += "Use your tools to get ticket prices and calculate discounts. Trips to London have a 10% discount on the price. "

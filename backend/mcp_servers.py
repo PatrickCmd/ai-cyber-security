@@ -3,6 +3,7 @@ MCP server configurations and setup for security analysis tools.
 """
 
 import os
+import shutil
 from typing import Dict, Any
 from agents.mcp import MCPServerStdio, create_static_tool_filter
 
@@ -17,6 +18,15 @@ def get_semgrep_server_params() -> Dict[str, Any]:
         "PYTHONUNBUFFERED": "1",  # Ensure output is not buffered
     }
 
+    # args = ["semgrep-mcp"]
+
+    # # Tell semgrep-mcp where to find the semgrep binary
+    # semgrep_path = shutil.which("semgrep")
+    # if semgrep_path:
+    #     args.extend(["--semgrep-path", semgrep_path])
+
+    
+    # return {"command": "uvx", "args": args, "env": env}
     return {"command": "semgrep", "args": ["mcp"], "env": env}
 
 
